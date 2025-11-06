@@ -1,0 +1,78 @@
+#include <iostream>
+#include <iomanip> // For setprecision (optional, but good practice for doubles)
+
+// Define the Complex class
+class Complex {
+private:
+    double real;
+    double imaginary;
+
+public:
+    // 1. Default Constructor: Initializes real and imaginary parts to 0.
+    Complex() {
+        real = 0.0;
+        imaginary = 0.0;
+        std::cout << "Default Constructor called." << std::endl;
+    }
+
+    // 2. One-Argument Constructor: Initializes only the real part, imaginary part is 0.
+    Complex(double r) {
+        real = r;
+        imaginary = 0.0;
+        std::cout << "One-Argument Constructor called." << std::endl;
+    }
+
+    // 3. Two-Argument Constructor: Initializes both real and imaginary parts.
+    Complex(double r, double i) {
+        real = r;
+        imaginary = i;
+        std::cout << "Two-Argument Constructor called." << std::endl;
+    }
+
+    // Method to display the complex number in the format a + bi
+    void display() const {
+        // Set precision for better display of doubles
+        std::cout << std::fixed << std::setprecision(2);
+
+        std::cout << real;
+
+        if (imaginary >= 0) {
+            std::cout << " + " << imaginary << "i";
+        } else {
+            // Note: Since imaginary is negative, we use - to display it directly.
+            // Example: 3 + (-2)i is displayed as 3 - 2i.
+            std::cout << " - " << std::abs(imaginary) << "i"; 
+        }
+        std::cout << std::endl;
+    }
+};
+
+// Main function to demonstrate the constructors
+int main() {
+    // 1. Demonstration of the Default Constructor
+    std::cout << "--- Creating c1 (Default) ---" << std::endl;
+    Complex c1; // Calls Complex()
+    std::cout << "Complex Number c1: ";
+    c1.display();
+    std::cout << std::endl;
+
+    // 2. Demonstration of the One-Argument Constructor
+    std::cout << "--- Creating c2 (One-Argument) ---" << std::endl;
+    Complex c2(5.5); // Calls Complex(double r)
+    std::cout << "Complex Number c2: ";
+    c2.display();
+    std::cout << std::endl;
+
+    // 3. Demonstration of the Two-Argument Constructor
+    std::cout << "--- Creating c3 (Two-Argument) ---" << std::endl;
+    Complex c3(3.0, -4.25); // Calls Complex(double r, double i)
+    std::cout << "Complex Number c3: ";
+    c3.display();
+    std::cout << std::endl;
+
+    return 0;
+}
+
+	
+
+
